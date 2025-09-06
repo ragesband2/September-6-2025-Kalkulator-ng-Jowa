@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jowa Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f8ff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+            cursor: pointer;
+        }
+
+        .positive {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .negative {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .image-display {
+            display: none;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .image-display img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .calculation-section {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .calculation-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        @keyframes colorChange {
+            0% { filter: hue-rotate(0deg) saturate(100%); }
+            25% { filter: hue-rotate(90deg) saturate(150%); }
+            50% { filter: hue-rotate(180deg) saturate(200%); }
+            75% { filter: hue-rotate(270deg) saturate(150%); }
+            100% { filter: hue-rotate(360deg) saturate(100%); }
+        }
+
+        .animate-text {
+            animation: colorChange 2s ease-in-out infinite;
+        }
+
+        .voice-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #3498db;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            display: none;
+            z-index: 1000;
+        }
+
+        @media (max-width: 600px) {
+            table {
+                font-size: 14px;
+            }
+            
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Kalkulator ng Jowa</h1>
+        
+        <div class="table-container">
+            <table id="jowaTable">
+                <thead>
+                    <tr>
+                        <th>Pangalan</th>
+                        <th>Halaga ng Jowa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-value="3" data-name="Third Party">
+                        <td>Third Party</td>
+                        <td class="positive">+3 jowa</td>
+                    </tr>
+                    <tr data-value="-1" data-name="Polygamy">
+                        <td>Polygamy</td>
+                        <td class="negative">-1 jowa</td>
+                    </tr>
+                    <tr data-value="-1" data-name="Concubinage">
+                        <td>Concubinage</td>
+                        <td class="negative">-1 jowa</td>
+                    </tr>
+                    <tr data-value="-1" data-name="Rebound">
+                        <td>Rebound</td>
+                        <td class="negative">-1 jowa</td>
+                    </tr>
+                    <tr data-value="9" data-name="Total Initial">
+                        <td>Total</td>
+                        <td class="positive">+9 jowa</td>
+                    </tr>
+                    <tr data-value="365" data-name="New Year New Ex">
+                        <td>+ Bagong Taon Bagong Ex</td>
+                        <td class="positive">+365 jowa</td>
+                    </tr>
+                    <tr data-value="1" data-name="Ex vs Bago">
+                        <td>Bago vs Ex</td>
+                        <td class="positive">+1 jowa</td>
+                    </tr>
+                    <tr data-value="-1" data-name="Ex Married Third Party">
+                        <td>Ex. Kasal Kay Third Party</td>
+                        <td class="negative">-1 jowa</td>
+                    </tr>
+                    <tr data-value="-1" data-name="Ex vs Bago Negative">
+                        <td>Ex vs Bago</td>
+                        <td class="negative">-1 jowa</td>
+                    </tr>
+                    <tr data-value="-1" data-name="Monogamy">
+                        <td>Monogamy</td>
+                        <td class="negative">-1 jowa</td>
+                    </tr>
+                    <tr data-value="-1" data-name="Bigamy">
+                        <td>Bigamy</td>
+                        <td class="negative">-1 jowa</td>
+                    </tr>
+                    <tr data-value="-1" data-name="Love Triangle">
+                        <td>Love Triangle</td>
+                        <td class="negative">-1 jowa</td>
+                    </tr>
+                    <tr data-value="-1" data-name="Third Party Mind">
+                        <td>Utak ni Third Party</td>
+                        <td class="negative">-1 jowa</td>
+                    </tr>
+                    <tr data-value="-1" data-name="Adultery">
+                        <td>Adultery</td>
+                        <td class="negative">-1 jowa</td>
+                    </tr>
+                    <tr data-value="-7" data-name="Seven Year Itch">
+                        <td>-7 (Total ng 7 taon)</td>
+                        <td class="negative">-7 jowa</td>
+                    </tr>
+                    <tr data-value="90" data-name="Three Month Rule">
+                        <td>3 Month Rule Bagong Taon Bagong Ex Utak</td>
+                        <td class="positive">+90 jowa</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="image-display" id="imageDisplay"></div>
+
+        <div class="calculation-section">
+            <h2>Mga Kalkulasyon:</h2>
+            <div class="calculation-item">
+                <strong>375 jowa (Green Flag) + 90 jowa (90 araw) = 465 jowa</strong><br>
+                <em>2,555 exes - 465 = 2,090 jowa</em>
+            </div>
+            <div class="calculation-item">
+                <strong>10 taon ng kasal:</strong><br>
+                Polygamy: 20,900 jowa<br>
+                Move On: 730 jowa (365 x 2 taon)
+            </div>
+            <div class="calculation-item">
+                <strong>Edad 30 hanggang 100:</strong><br>
+                Edad 30: 10,950 jowa<br>
+                Edad 40: 14,600 jowa<br>
+                Edad 50: 18,250 jowa<br>
+                Edad 60: 21,900 jowa<br>
+                Edad 70: 25,550 jowa<br>
+                Edad 80: 29,200 jowa<br>
+                Edad 90: 32,850 jowa<br>
+                Edad 100: 36,500 jowa<br>
+                <strong>TOTAL: ~175,200 jowa</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="voice-indicator" id="voiceIndicator">Nagsasalita...</div>
+
+    <script>
+        // Initialize speech synthesis
+        const synth = window.speechSynthesis;
+        let currentUtterance = null;
+
+        // Table click handler
+        document.getElementById('jowaTable').addEventListener('click', function(e) {
+            const row = e.target.closest('tr');
+            if (!row || !row.dataset.name) return;
+
+            const name = row.dataset.name;
+            const value = row.dataset.value;
+
+            // Show image
+            showImage(name);
+
+            // Animate text
+            animateText(row);
+
+            // Speak the name
+            speakName(name);
+        });
+
+        function showImage(itemName) {
+            const imageContainer = document.getElementById('imageDisplay');
+            imageContainer.style.display = 'block';
+            
+            // Create image element
+            const img = document.createElement('img');
+            img.src = `https://picsum.photos/seed/${itemName.replace(/\s+/g, '')}/400/300.jpg`;
+            img.alt = itemName;
+            
+            // Clear previous image
+            imageContainer.innerHTML = '';
+            imageContainer.appendChild(img);
+        }
+
+        function animateText(element) {
+            // Add animation class
+            element.classList.add('animate-text');
+            
+            // Remove animation after 2 seconds
+            setTimeout(() => {
+                element.classList.remove('animate-text');
+            }, 2000);
+        }
+
+        function speakName(text) {
+            // Cancel any ongoing speech
+            if (currentUtterance && synth.speaking) {
+                synth.cancel();
+            }
+
+            // Create new utterance
+            currentUtterance = new SpeechSynthesisUtterance(text);
+            currentUtterance.lang = 'tl-PH'; // Tagalog
+            currentUtterance.rate = 0.8; // Slightly slower for better understanding
+            
+            // Show indicator
+            const indicator = document.getElementById('voiceIndicator');
+            indicator.style.display = 'block';
+            
+            // Hide indicator when speech ends
+            currentUtterance.onend = () => {
+                indicator.style.display = 'none';
+            };
+            
+            // Start speaking
+            synth.speak(currentUtterance);
+        }
+
+        // Auto-play calculation explanations
+        const calculations = [
+            "Tatlong daang pitumpu't lima jowa, mas kaunti pa sa dalawang libo at limampung limang exes",
+            "Sa sampung taon ng kasal, ang polygamy ay nagdudulot ng dalawang libong siyam na raan jowa",
+            "Mula edad treinta hanggang siglo, ang kabuuang bilang ng jowa ay umabot ng humigit-kumulang sa isang daang pitumpu't limang libo"
+        ];
+
+        // Play calculations sequentially
+        let calcIndex = 0;
+        setInterval(() => {
+            if (calcIndex < calculations.length) {
+                speakName(calculations[calcIndex]);
+                calcIndex++;
+            } else {
+                calcIndex = 0;
+            }
+        }, 8000);
+    </script>
+</body>
+</html>
